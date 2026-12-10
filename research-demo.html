@@ -1,0 +1,52 @@
+<div id="camera-lab" style="margin-top: 20px; padding: 16px; border: 1px solid #ccc; border-radius: 8px;">
+  <h3>اختبار تشغيل الكاميرا (بإذن مباشر)</h3>
+  <button type="button" id="startCamBtn">تشغيل الكاميرا</button>
+  <button type="button" id="snapBtn" disabled>التقاط لقطة</button>
+  <button type="button" id="stopCamBtn" disabled>إيقاف الكاميرا</button>
+
+  <div style="margin-top: 12px;">
+    <video id="camVideo" autoplay playsinline width="320" height="240" style="background: #111; display: block;"></video>
+  </div>
+
+  <canvas id="camCanvas" width="320" height="240" style="display: none;"></canvas>
+  <img id="camPreview" alt="معاينة اللقطة" style="margin-top: 12px; max-width: 320px; display: none;" />
+</div>
+
+<script>
+  let streamRef = null;
+  const videoEl = document.getElementById('camVideo');
+  const canvasEl = document.getElementById('camCanvas');
+  const previewEl = document.getElementById('camPreview');
+  const startBtn = document.getElementById('startCamBtn');
+  const snapBtn = document.getElementById('snapBtn');
+  const stopBtn = document.getElementById('stopCamBtn');
+
+  startBtn.addEventListener('click', async () => {
+    try {
+      streamRef = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      videoEl.srcObject = streamRef;
+      snapBtn.disabled = false;
+      stopBtn.disabled = false;
+    } catch (err) {
+      alert('لم يتم منح إذن الكاميرا أو الكاميرا غير متاحة.');
+    }
+  });
+
+  snapBtn.addEventListener('click', () => {
+    if (!streamRef) return;
+    const ctx = canvasEl.getContext('2d');
+    ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
+    previewEl.src = canvasEl.toDataURL('image/png');
+    previewEl.style.display = 'block';
+  });
+
+  stopBtn.addEventListener('click', () => {
+    if (streamRef) {
+      streamRef.getTracks().forEach(track => track.stop());
+      streamRef = null;
+    }
+    videoEl.srcObject = null;
+    snapBtn.disabled = true;
+    stopBtn.disabled = true;
+  });
+</script>
