@@ -1,52 +1,208 @@
-<div id="camera-lab" style="margin-top: 20px; padding: 16px; border: 1px solid #ccc; border-radius: 8px;">
-  <h3>اختبار تشغيل الكاميرا (بإذن مباشر)</h3>
-  <button type="button" id="startCamBtn">تشغيل الكاميرا</button>
-  <button type="button" id="snapBtn" disabled>التقاط لقطة</button>
-  <button type="button" id="stopCamBtn" disabled>إيقاف الكاميرا</button>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محاكاة بحثية | التصيد وأذونات المتصفح</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 720px;
+      margin: auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .research-banner {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 14px; }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    button, .dl-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      box-sizing: border-box;
+    }
+    #debrief-box {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+    }
+    #statusMsg {
+      background: #fef3c7;
+      color: #78350f;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    video, #camPreview {
+      display: none;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 8px;
+      margin-top: 12px;
+      border: 2px solid #0f766e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="research-banner">
+      <strong>إيضاح بحثي:</strong> هذا نموذج محاكاة تعليمي لدراسة أساليب التصيد وأذونات المتصفح باستخدام سيناريو عرض ملابس — محلي بالكامل ولا يجمع بيانات حقيقية.
+    </div>
 
-  <div style="margin-top: 12px;">
-    <video id="camVideo" autoplay playsinline width="320" height="240" style="background: #111; display: block;"></video>
+    <h1>نموذج عرض أزياء — محاكاة بحثية</h1>
+    <p>أدخل بيانات اختبارية وهمية ثم اضغط لبدء خطوة المحاكاة.</p>
+
+    <form id="simForm">
+      <div class="form-group">
+        <label for="fullname">اسم اختباري (وهمي)</label>
+        <input type="text" id="fullname" value="مستخدم تجريبي" required />
+      </div>
+      <div class="form-group">
+        <label for="size">المقاس الافتراضي</label>
+        <select id="size">
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="phone">رقم هاتف اختباري (وهمي)</label>
+        <input type="text" id="phone" value="01000000000" required />
+      </div>
+      <button type="submit">بدء خطوة المحاكاة</button>
+    </form>
+
+    <div id="debrief-box">
+      <h2>التحليل التوعوي للمحاكاة</h2>
+      <p>يُظهر هذا السيناريو كيف يطلب المتصفح إذن الكاميرا بموافقة المستخدم، وكيف يمكن توعية الزائر بفحص الروابط والأذونات.</p>
+      <ul>
+        <li><strong>فحص الرابط والمصدر:</strong> التأكد من صحة العنوان قبل التفاعل أو منح أي أذونات.</li>
+        <li><strong>الانتباه للأذونات:</strong> لماذا يطلب موقع عرض ملابس إذن الكاميرا؟</li>
+        <li><strong>معالجة محلية فقط:</strong> الصورة تُعرض داخل متصفحك فقط ولا تُرسل تلقائياً لأي جهة خارجية.</li>
+      </ul>
+
+      <div id="statusMsg">في انتظار تشغيل الكاميرا...</div>
+
+      <video id="camVideo" autoplay playsinline muted></video>
+      <button type="button" id="snapNowBtn" style="display:none; background:#0f766e;">التقاط لقطة الآن</button>
+
+      <canvas id="camCanvas" style="display:none;"></canvas>
+      <img id="camPreview" alt="اللقطة التجريبية" />
+      <a id="downloadSnapBtn" class="dl-btn" download="simulation-frame.png" style="display:none; background:#1d4ed8;">تحميل اللقطة على الجهاز</a>
+
+      <button type="button" id="resetBtn" style="background:#374151;">إعادة ضبط المحاكاة</button>
+    </div>
   </div>
 
-  <canvas id="camCanvas" width="320" height="240" style="display: none;"></canvas>
-  <img id="camPreview" alt="معاينة اللقطة" style="margin-top: 12px; max-width: 320px; display: none;" />
-</div>
+  <script>
+    const simForm = document.getElementById('simForm');
+    const debriefBox = document.getElementById('debrief-box');
+    const statusMsg = document.getElementById('statusMsg');
+    const videoEl = document.getElementById('camVideo');
+    const snapNowBtn = document.getElementById('snapNowBtn');
+    const canvasEl = document.getElementById('camCanvas');
+    const previewEl = document.getElementById('camPreview');
+    const downloadSnapBtn = document.getElementById('downloadSnapBtn');
+    const resetBtn = document.getElementById('resetBtn');
 
-<script>
-  let streamRef = null;
-  const videoEl = document.getElementById('camVideo');
-  const canvasEl = document.getElementById('camCanvas');
-  const previewEl = document.getElementById('camPreview');
-  const startBtn = document.getElementById('startCamBtn');
-  const snapBtn = document.getElementById('snapBtn');
-  const stopBtn = document.getElementById('stopCamBtn');
-
-  startBtn.addEventListener('click', async () => {
-    try {
-      streamRef = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-      videoEl.srcObject = streamRef;
-      snapBtn.disabled = false;
-      stopBtn.disabled = false;
-    } catch (err) {
-      alert('لم يتم منح إذن الكاميرا أو الكاميرا غير متاحة.');
+    function stopCam() {
+      if (videoEl.srcObject) {
+        videoEl.srcObject.getTracks().forEach(t => t.stop());
+        videoEl.srcObject = null;
+      }
+      videoEl.style.display = 'none';
+      snapNowBtn.style.display = 'none';
     }
-  });
 
-  snapBtn.addEventListener('click', () => {
-    if (!streamRef) return;
-    const ctx = canvasEl.getContext('2d');
-    ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
-    previewEl.src = canvasEl.toDataURL('image/png');
-    previewEl.style.display = 'block';
-  });
+    simForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      stopCam();
+      previewEl.style.display = 'none';
+      downloadSnapBtn.style.display = 'none';
+      debriefBox.style.display = 'block';
+      statusMsg.textContent = 'جاري طلب إذن الكاميرا...';
+      debriefBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  stopBtn.addEventListener('click', () => {
-    if (streamRef) {
-      streamRef.getTracks().forEach(track => track.stop());
-      streamRef = null;
-    }
-    videoEl.srcObject = null;
-    snapBtn.disabled = true;
-    stopBtn.disabled = true;
-  });
-</script>
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusMsg.textContent = 'المتصفح لا يدعم الوصول للكاميرا أو الرابط ليس HTTPS.';
+        return;
+      }
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        videoEl.srcObject = stream;
+        videoEl.style.display = 'block';
+        await videoEl.play();
+        statusMsg.textContent = 'الكاميرا تعمل الآن — اضغط "التقاط لقطة الآن".';
+        snapNowBtn.style.display = 'block';
+      } catch (err) {
+        statusMsg.textContent = 'تعذر فتح الكاميرا: ' + (err && err.message ? err.message : 'تم رفض الإذن أو الكاميرا غير متاحة');
+      }
+    });
+
+    snapNowBtn.addEventListener('click', () => {
+      const w = videoEl.videoWidth || 320;
+      const h = videoEl.videoHeight || 240;
+      canvasEl.width = w;
+      canvasEl.height = h;
+      const ctx = canvasEl.getContext('2d');
+      ctx.drawImage(videoEl, 0, 0, w, h);
+
+      const dataUrl = canvasEl.toDataURL('image/png');
+      previewEl.src = dataUrl;
+      previewEl.style.display = 'block';
+      downloadSnapBtn.href = dataUrl;
+      downloadSnapBtn.style.display = 'block';
+      stopCam();
+      statusMsg.textContent = 'تم التقاط اللقطة محلياً داخل المتصفح فقط.';
+    });
+
+    resetBtn.addEventListener('click', () => {
+      stopCam();
+      previewEl.style.display = 'none';
+      downloadSnapBtn.style.display = 'none';
+      debriefBox.style.display = 'none';
+      statusMsg.textContent = '';
+    });
+  </script>
+</body>
+</html>
