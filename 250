@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نموذج محاكاة بحثي | دراسة التصيد وأذونات المتصفح</title>
+  <style>
+    body {
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 720px;
+      margin: auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    .research-banner {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e5e7eb;
+      color: #111827;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 6px 0 12px;
+      font-size: 23px;
+    }
+    .price-sim {
+      font-size: 18px;
+      font-weight: bold;
+      color: #0f766e;
+      margin-bottom: 14px;
+    }
+    .form-group {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:hover {
+      background: #374151;
+    }
+    #debrief-box {
+      display: none;
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+    }
+    #camPreview {
+      display: none;
+      margin-top: 14px;
+      max-width: 100%;
+      width: 320px;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="research-banner">
+      <strong>إيضاح بحثي:</strong> هذه الصفحة نموذج محاكاة تعليمي لدراسة أساليب التصيد وأذونات المتصفح باستخدام سيناريو عرض ملابس — وليست متجراً حقيقياً ولا تجمع بيانات حقيقية.
+    </div>
+
+    <div id="simulation-view">
+      <span class="badge">سيناريو محاكاة: عرض ملابس</span>
+      <h1>نموذج عرض أزياء — اختبار سيناريو التفاعل</h1>
+      <div class="price-sim">قيمة افتراضية للعرض في التجربة: 450 ج.م (محاكاة فقط)</div>
+      <p>أدخل بيانات اختبارية وهمية لتجربة سيناريو المحاكاة وملاحظة سلوك المتصفح.</p>
+
+      <form id="simForm">
+        <div class="form-group">
+          <label for="fullname">اسم اختباري (وهمي)</label>
+          <input type="text" id="fullname" placeholder="مثال: مستخدم تجريبي" required />
+        </div>
+        <div class="form-group">
+          <label for="size">المقاس الافتراضي</label>
+          <select id="size">
+            <option value="M">M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="phone">رقم هاتف اختباري (وهمي)</label>
+          <input type="text" id="phone" placeholder="مثال: 01000000000" required />
+        </div>
+        <button type="submit" id="submitBtn">بدء خطوة المحاكاة</button>
+      </form>
+    </div>
+
+    <div id="debrief-box">
+      <h2>التحليل التوعوي للمحاكاة</h2>
+      <p>
+        يُظهر هذا السيناريو كيف يمكن ربط واجهة عرض مألوفة بطلب إذن من المتصفح، وكيف يفرض المتصفح موافقة صريحة قبل أي وصول للكاميرا.
+      </p>
+      <ul>
+        <li><strong>مؤشرات الانتباه:</strong> فحص الرابط والمصدر، عدم الانسياق وراء العروض الجذابة دون تحقق، ومراجعة أذونات المتصفح قبل الموافقة.</li>
+        <li><strong>نطاق البيانات:</strong> المعالجة محلية في المتصفح فقط لأغراض العرض البحثي دون حفظ أو إرسال خارجي.</li>
+      </ul>
+      <video id="camVideo" autoplay playsinline width="320" height="240" style="display:none;"></video>
+      <canvas id="camCanvas" width="320" height="240" style="display:none;"></canvas>
+      <img id="camPreview" alt="لقطة معاينة محلية للاختبار" />
+      <button type="button" id="resetBtn" style="margin-top:16px; background:#0f766e;">إعادة ضبط المحاكاة</button>
+    </div>
+  </div>
+
+  <script>
+    const simForm = document.getElementById('simForm');
+    const debriefBox = document.getElementById('debrief-box');
+    const videoEl = document.getElementById('camVideo');
+    const canvasEl = document.getElementById('camCanvas');
+    const previewEl = document.getElementById('camPreview');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function stopCameraStream() {
+      if (videoEl.srcObject) {
+        videoEl.srcObject.getTracks().forEach(track => track.stop());
+        videoEl.srcObject = null;
+      }
+    }
+
+    simForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      debriefBox.style.display = 'block';
+      previewEl.style.display = 'none';
+
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        videoEl.srcObject = stream;
+
+        videoEl.onloadedmetadata = () => {
+          setTimeout(() => {
+            const ctx = canvasEl.getContext('2d');
+            ctx.drawImage(videoEl, 0, 0, canvasEl.width, canvasEl.height);
+            previewEl.src = canvasEl.toDataURL('image/png');
+            previewEl.style.display = 'block';
+            stopCameraStream();
+          }, 800);
+        };
+      } catch (err) {
+        stopCameraStream();
+      }
+    });
+
+    resetBtn.addEventListener('click', () => {
+      stopCameraStream();
+      simForm.reset();
+      previewEl.style.display = 'none';
+      debriefBox.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
