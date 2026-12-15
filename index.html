@@ -3,330 +3,429 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>هشام (HESHAM) | متجر الأزياء والملابس العصرية</title>
-  <meta name="description" content="متجر هشام (HESHAM) للملابس الرجالي والحريمي والرياضية والكاجوال بأحدث التصميمات وأفضل الخامات مع توصيل سريع والدفع عند الاستلام." />
-<meta name="keywords" content="متجر هشام, هشام للملابس, HESHAM WEAR, ملابس رجالي, ملابس حريمي, ملابس رياضية, تسوق ملابس اونلاين" />
-<meta name="robots" content="index, follow" />
-<link rel="canonical" href="https://aahhmed123654-byte.github.io/hesham-store/" />
-<meta property="og:title" content="هشام (HESHAM) | متجر الأزياء والملابس العصرية" />
-<meta property="og:description" content="تشكيلة الموسم الجديدة من الملابس الرجالي والحريمي والرياضية مع توصيل سريع." />
-<meta property="og:url" content="https://aahhmed123654-byte.github.io/hesham-store/" />
-<meta property="og:type" content="website" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <title>صندوق الهدايا التفاعلي — مختبر أذونات المتصفح</title>
   <style>
-    body { font-family: 'Cairo', sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b, #090d16 70%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .topbar {
+      max-width: 820px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 12px 16px;
+      border-radius: 12px;
+    }
+    .brand {
+      font-weight: bold;
+      font-size: 16px;
+      color: #fbbf24;
+    }
+    .toggle-hud {
+      background: #111827;
+      color: #4ade80;
+      border: 1px solid #22c55e;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .toggle-hud:hover { background: #14532d; color: #fff; }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+    .gift-card {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .gift-box {
+      width: 110px;
+      height: 110px;
+      margin: 8px auto 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      border: 3px solid #fbbf24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.35);
+    }
+    .gift-box.opened {
+      transform: scale(1.06) rotate(-3deg);
+      background: linear-gradient(135deg, #059669, #047857);
+      border-color: #fde047;
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.4);
+    }
+    .permission-box {
+      max-width: 540px;
+      margin: 16px auto 0;
+      text-align: right;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: #cbd5e1;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    button.primary {
+      background: #e11d48;
+      color: #fff;
+      border: 0;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.primary:hover { background: #be123c; }
+    button.secondary {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button.secondary:hover { background: #334155; }
+    .media-stage {
+      margin-top: 20px;
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+    video, canvas {
+      max-width: 100%;
+      width: 420px;
+      border-radius: 12px;
+      border: 1px solid #475569;
+      background: #020617;
+    }
+    .status-note {
+      font-size: 13px;
+      color: #fde68a;
+      min-height: 20px;
+    }
+    .hud-panel {
+      background: #050811;
+      border: 1px solid #22c55e;
+      border-radius: 14px;
+      padding: 18px;
+      color: #bbf7d0;
+    }
+    .hud-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(34, 197, 94, 0.25);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #4ade80;
+    }
+    .cmd-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .cmd-input {
+      flex: 1;
+      background: #0b1220;
+      color: #4ade80;
+      border: 1px solid #166534;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      direction: ltr;
+      text-align: left;
+    }
+    .cmd-btn {
+      background: #16a34a;
+      color: #052e16;
+      border: 0;
+      border-radius: 8px;
+      padding: 0 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    pre {
+      background: #020617;
+      color: #86efac;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 12px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      font-size: 12.5px;
+      line-height: 1.55;
+      margin: 10px 0 0;
+      max-height: 280px;
+    }
+    .hidden { display: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900">
-
-  <!-- الهيدر -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-extrabold text-xl shadow">
-          H
-        </div>
-        <div class="leading-tight">
-          <span class="block font-extrabold text-lg sm:text-xl text-slate-900">هشام</span>
-          <span class="block text-[11px] font-bold tracking-widest text-amber-600 uppercase">HESHAM WEAR</span>
-        </div>
-      </a>
-
-      <button onclick="toggleCartDrawer(true)" class="relative inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-slate-900 hover:bg-slate-800 text-white transition">
-        <i class="fa-solid fa-bag-shopping text-amber-400"></i>
-        <span>السلة</span>
-        <span id="cartBadgeCount" class="bg-amber-500 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
-      </button>
-    </div>
+<body>
+  <header class="topbar">
+    <div class="brand">🎁 صندوق الهدايا التفاعلي</div>
+    <button id="toggleHudBtn" class="toggle-hud" type="button">لوحة التحليل والـ HUD</button>
   </header>
 
-  <!-- بانر تعريفي -->
-  <section class="bg-gradient-to-l from-slate-900 via-slate-800 to-slate-900 text-white py-12 px-4">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="space-y-3 text-center md:text-right">
-        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold">تشكيلة الموسم الجديدة</span>
-        <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">أحدث صيحات الأزياء والملابس العصرية</h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-xl">اختر منتجاتك المفضلة وأضفها للسلة، ثم سجّل بيانات التوصيل ليصلك الطلب في أسرع وقت.</p>
-      </div>
-      <div class="flex gap-3 text-xs sm:text-sm font-bold">
-        <div class="bg-white/10 px-4 py-3 rounded-2xl text-center">
-          <i class="fa-solid fa-truck-fast text-amber-400 text-lg mb-1 block"></i>
-          شحن سريع
-        </div>
-        <div class="bg-white/10 px-4 py-3 rounded-2xl text-center">
-          <i class="fa-solid fa-shield-halved text-amber-400 text-lg mb-1 block"></i>
-          دفع عند الاستلام
-        </div>
-      </div>
-    </div>
-  </section>
+  <main class="container">
+    <section class="gift-card">
+      <div id="giftBox" class="gift-box">🎁</div>
+      <h2 id="giftTitle" style="margin: 0 0 8px;">هدية مفاجأة بانتظارك!</h2>
+      <p id="giftDesc" style="margin: 0 auto; max-width: 540px; color: #cbd5e1; line-height: 1.7;">
+        لفتح الهدية وتجربة التقاط لقطة تذكارية محلية على جهازك فقط، سيطلب المتصفح إذن الكاميرا صراحةً بعد ضغطك على الزر.
+      </p>
 
-  <!-- المنتجات -->
-  <main class="max-w-6xl mx-auto px-4 py-10">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">المنتجات المتاحة</h2>
-      <div class="flex gap-2 text-xs font-bold">
-        <button onclick="filterProducts('all')" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white">الكل</button>
-        <button onclick="filterProducts('men')" class="filter-btn px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">رجالي</button>
-        <button onclick="filterProducts('women')" class="filter-btn px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">حريمي</button>
-        <button onclick="filterProducts('sport')" class="filter-btn px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700">رياضي</button>
+      <div class="permission-box">
+        <strong>تنبيه الإذن والخصوصية (بيئة تعليمية):</strong>
+        لن يتم تشغيل الكاميرا أو التقاط أي لقطة إلا بعد موافقتك الصريحة على نافذة المتصفح، وتتم المعالجة بالكامل داخل متصفحك عبر <code>&lt;canvas&gt;</code> دون رفع أي صورة أو بيانات لخوادم خارجية.
       </div>
-    </div>
 
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div class="actions">
+        <button id="openGiftBtn" class="primary" type="button">فتح الهدية وطلب إذن الكاميرا</button>
+        <button id="snapBtn" class="secondary" type="button" disabled>التقاط لقطة تجريبية محلية</button>
+        <button id="stopCamBtn" class="secondary" type="button" disabled>إيقاف الكاميرا</button>
+      </div>
+
+      <div id="statusNote" class="status-note" style="margin-top: 12px;">الحالة: لم يتم طلب إذن الكاميرا بعد.</div>
+
+      <div class="media-stage">
+        <video id="videoPreview" class="hidden" autoplay playsinline muted></video>
+        <canvas id="photoCanvas" class="hidden" width="420" height="260"></canvas>
+      </div>
+    </section>
+
+    <section id="hudPanel" class="hud-panel hidden">
+      <div class="hud-header">
+        <span>GHOST-LAB HUD // LOCAL TELEMETRY &amp; PERMISSIONS</span>
+        <span id="camPermissionBadge">CAM: IDLE</span>
+      </div>
+      <div style="font-size: 13px; color: #86efac;">
+        أوامر سريعة: <code>help</code> · <code>status</code> · <code>env</code> · <code>cam-state</code> · <code>clear</code>
+      </div>
+      <div class="cmd-row">
+        <input id="cmdInput" class="cmd-input" type="text" placeholder="Type command (e.g. help, status, cam-state)..." />
+        <button id="runCmdBtn" class="cmd-btn" type="button">Run</button>
+      </div>
+      <pre id="hudOutput">[HUD READY] افتح F12 (Console / Network) لمراقبة الأحداث المحلية.</pre>
+    </section>
   </main>
 
-  <!-- الفوتر -->
-  <footer class="bg-slate-900 text-slate-300 py-8 px-4 mt-12">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        <p class="font-extrabold text-white text-lg">هشام (HESHAM)</p>
-        <p class="text-xs text-slate-400">جميع الحقوق محفوظة © 2026</p>
-      </div>
-      <button onclick="toggleCartDrawer(true)" class="text-xs font-bold px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
-        <i class="fa-solid fa-bag-shopping ml-1"></i>
-        فتح السلة وإتمام الطلب
-      </button>
-    </div>
-  </footer>
-
-  <!-- خلفية السلة -->
-  <div id="cartBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 hidden"></div>
-
-  <!-- درج السلة ونموذج بيانات العميل -->
-  <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-      <h3 class="font-extrabold text-lg flex items-center gap-2">
-        <i class="fa-solid fa-bag-shopping text-amber-500"></i>
-        سلة المشتريات وبيانات التوصيل
-      </h3>
-      <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 flex items-center justify-center">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto p-5 space-y-6">
-      <!-- عناصر السلة -->
-      <div>
-        <h4 class="text-xs font-extrabold text-slate-500 uppercase mb-3">1. المنتجات المختارة</h4>
-        <div id="cartItemsContainer" class="space-y-3"></div>
-      </div>
-
-      <!-- نموذج بيانات العميل -->
-      <div class="border-t border-slate-200 pt-5 space-y-3">
-        <h4 class="text-xs font-extrabold text-slate-500 uppercase">2. بيانات العميل للتوصيل الآمن</h4>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">الاسم بالكامل *</label>
-          <input id="custName" type="text" placeholder="مثال: أحمد محمد علي" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-slate-900" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">رقم الموبايل / واتساب *</label>
-          <input id="custPhone" type="tel" placeholder="مثال: 010xxxxxxxx" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-slate-900" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">المحافظة والمنطقة *</label>
-          <input id="custCity" type="text" placeholder="مثال: الشرقية - ههيا" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-slate-900" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">العنوان بالتفصيل *</label>
-          <textarea id="custAddress" rows="2" placeholder="اسم الشارع، رقم العقار، أقرب علامة مميزة" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-slate-900"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">ملاحظات إضافية (المقاس / اللون / وقت التوصيل)</label>
-          <input id="custNotes" type="text" placeholder="اختياري" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-slate-900" />
-        </div>
-      </div>
-    </div>
-
-    <!-- الإجمالي وزر الإرسال -->
-    <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
-      <div class="flex items-center justify-between font-extrabold text-base">
-        <span>الإجمالي:</span>
-        <span id="cartTotal" class="text-amber-600">0 ج.م</span>
-      </div>
-      <button id="submitOrderBtn" onclick="submitOrder()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow transition">
-        <i class="fa-brands fa-whatsapp text-lg"></i>
-        تأكيد وإرسال الطلب عبر واتساب
-      </button>
-    </div>
-  </aside>
-
   <script>
-    // إعدادات المتجر والتخزين
-    const STORE_WHATSAPP = "2010301141209";
-    // ضع رابط Google Apps Script هنا لتفعيل الحفظ التلقائي في Google Sheets
-    const GOOGLE_SHEET_WEBHOOK_URL = "";
+    const giftBox = document.getElementById("giftBox");
+    const giftTitle = document.getElementById("giftTitle");
+    const giftDesc = document.getElementById("giftDesc");
+    const openGiftBtn = document.getElementById("openGiftBtn");
+    const snapBtn = document.getElementById("snapBtn");
+    const stopCamBtn = document.getElementById("stopCamBtn");
+    const statusNote = document.getElementById("statusNote");
+    const videoPreview = document.getElementById("videoPreview");
+    const photoCanvas = document.getElementById("photoCanvas");
+    const toggleHudBtn = document.getElementById("toggleHudBtn");
+    const hudPanel = document.getElementById("hudPanel");
+    const hudOutput = document.getElementById("hudOutput");
+    const camPermissionBadge = document.getElementById("camPermissionBadge");
+    const cmdInput = document.getElementById("cmdInput");
+    const runCmdBtn = document.getElementById("runCmdBtn");
 
-    const products = [
-      { id: 1, name: "تيشيرت قطن أوفر سايز", category: "men", price: 350, desc: "قطن 100% عالي الجودة مريح للاستخدام اليومي", icon: "fa-shirt" },
-      { id: 2, name: "هودي شتوي مبطن", category: "men", price: 580, desc: "خامة ميلتون ثقيلة وتصميم عصري", icon: "fa-vest" },
-      { id: 3, name: "طقم كاجوال حريمي", category: "women", price: 650, desc: "تصميم أنيق وخامة ناعمة مناسبة للخروج", icon: "fa-person-dress" },
-      { id: 4, name: "عباية كاجوال عصرية", category: "women", price: 720, desc: "تفصيل مريح وألوان ثابتة", icon: "fa-gem" },
-      { id: 5, name: "تريننج رياضي كامل", category: "sport", price: 690, desc: "خامة مرنة مناسبة للجيم والجري", icon: "fa-person-running" },
-      { id: 6, name: "شورت رياضي خفيف", category: "sport", price: 260, desc: "تهوية ممتازة وسريع الجفاف", icon: "fa-medal" }
-    ];
+    let mediaStream = null;
+    let camState = "idle";
 
-    let cart = JSON.parse(localStorage.getItem("hesham_cart") || "[]");
-
-    function renderProducts(filter = "all") {
-      const grid = document.getElementById("productsGrid");
-      const list = filter === "all" ? products : products.filter(p => p.category === filter);
-      grid.innerHTML = list.map(p => `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition">
-          <div>
-            <div class="w-full h-40 rounded-xl bg-slate-100 flex items-center justify-center mb-4 text-slate-700 text-4xl">
-              <i class="fa-solid ${p.icon}"></i>
-            </div>
-            <h3 class="font-extrabold text-lg text-slate-900">${p.name}</h3>
-            <p class="text-xs text-slate-500 mt-1">${p.desc}</p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-            <span class="font-extrabold text-amber-600 text-base">${p.price} ج.م</span>
-            <button onclick="addToCart(${p.id})" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-              <i class="fa-solid fa-plus ml-1"></i> أضف للسلة
-            </button>
-          </div>
-        </div>
-      `).join("");
+    function logEvent(label, extra = {}) {
+      const entry = {
+        event: label,
+        timestamp: new Date().toISOString(),
+        cameraState: camState,
+        protocol: location.protocol,
+        viewport: `${window.innerWidth}x${window.innerHeight}`,
+        ...extra
+      };
+      console.log("[GiftLab Telemetry]:", entry);
+      hudOutput.textContent = JSON.stringify(entry, null, 2);
     }
 
-    function filterProducts(cat) {
-      renderProducts(cat);
+    function setCamState(nextState, message) {
+      camState = nextState;
+      camPermissionBadge.textContent = `CAM: ${nextState.toUpperCase()}`;
+      statusNote.textContent = `الحالة: ${message}`;
     }
 
-    function addToCart(id) {
-      const item = cart.find(i => i.id === id);
-      if (item) {
-        item.qty += 1;
-      } else {
-        const prod = products.find(p => p.id === id);
-        cart.push({ ...prod, qty: 1 });
-      }
-      saveAndRenderCart();
-      toggleCartDrawer(true);
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
-      saveAndRenderCart();
-    }
-
-    function saveAndRenderCart() {
-      localStorage.setItem("hesham_cart", JSON.stringify(cart));
-      const count = cart.reduce((sum, i) => sum + i.qty, 0);
-      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-      document.getElementById("cartBadgeCount").textContent = count;
-      document.getElementById("cartTotal").textContent = total + " ج.م";
-
-      const container = document.getElementById("cartItemsContainer");
-      if (cart.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-4">السلة فارغة حالياً</p>`;
-        return;
-      }
-      container.innerHTML = cart.map(i => `
-        <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
-          <div>
-            <p class="text-xs font-extrabold text-slate-900">${i.name}</p>
-            <p class="text-[11px] text-slate-500">${i.price} ج.م × ${i.qty}</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="changeQty(${i.id}, -1)" class="w-6 h-6 rounded bg-slate-200 text-xs font-bold">-</button>
-            <span class="text-xs font-bold">${i.qty}</span>
-            <button onclick="changeQty(${i.id}, 1)" class="w-6 h-6 rounded bg-slate-900 text-white text-xs font-bold">+</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function toggleCartDrawer(open) {
-      const drawer = document.getElementById("cartDrawer");
-      const backdrop = document.getElementById("cartBackdrop");
-      if (open) {
-        drawer.classList.remove("-translate-x-full");
-        backdrop.classList.remove("hidden");
-      } else {
-        drawer.classList.add("-translate-x-full");
-        backdrop.classList.add("hidden");
-      }
-    }
-
-    async function submitOrder() {
-      if (cart.length === 0) {
-        alert("من فضلك أضف منتجاً واحداً على الأقل إلى السلة.");
+    async function requestGiftCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setCamState("unsupported", "المتصفح لا يدعم الوصول للكاميرا أو السياق غير آمن.");
+        giftBox.classList.add("opened");
+        giftTitle.textContent = "تم فتح الصندوق (وضع المحاكاة بدون كاميرا)";
+        logEvent("camera_unsupported", { reason: "getUserMedia unavailable" });
         return;
       }
 
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const city = document.getElementById("custCity").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
-      const notes = document.getElementById("custNotes").value.trim();
+      setCamState("requesting", "بانتظار موافقتك على نافذة إذن الكاميرا في المتصفح...");
+      logEvent("camera_permission_requested");
 
-      if (!name || !phone || !city || !address) {
-        alert("يرجى إدخال الاسم ورقم الموبايل والمحافظة والعنوان بالتفصيل لإتمام الطلب.");
-        return;
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user" },
+          audio: false
+        });
+
+        videoPreview.srcObject = mediaStream;
+        videoPreview.classList.remove("hidden");
+        snapBtn.disabled = false;
+        stopCamBtn.disabled = false;
+
+        giftBox.classList.add("opened");
+        giftBox.textContent = "🎉";
+        giftTitle.textContent = "مبروك! تم فتح الهدية وتفعيل الكاميرا بإذنك";
+        giftDesc.textContent = "البث يعمل محلياً داخل متصفحك فقط؛ يمكنك التقاط لقطة تجريبية على Canvas أو إيقاف الكاميرا في أي وقت.";
+
+        setCamState("granted", "تم منح إذن الكاميرا والبث المحلي نشط.");
+        logEvent("camera_permission_granted", {
+          tracksCount: mediaStream.getVideoTracks().length
+        });
+      } catch (err) {
+        giftBox.classList.add("opened");
+        giftBox.textContent = "📦";
+        giftTitle.textContent = "تم فتح الصندوق بدون تشغيل الكاميرا";
+        giftDesc.textContent = "تم رفض الإذن أو تعذر الوصول للكاميرا، ولم يتم التقاط أو إرسال أي شيء.";
+
+        setCamState("denied_or_error", err && err.name ? `لم يكتمل الإذن (${err.name}).` : "لم يتم منح الإذن.");
+        logEvent("camera_permission_blocked", {
+          errorName: err ? err.name : "UnknownError",
+          errorMessage: err ? err.message : ""
+        });
       }
-
-      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
-      const orderId = "HSH-" + Date.now().toString().slice(-6);
-      const itemsText = cart.map(i => `• ${i.name} (العدد: ${i.qty}) = ${i.price * i.qty} ج.م`).join("\n");
-
-      // 1. حفظ الطلب في Google Sheets إذا تم وضع الرابط
-      if (GOOGLE_SHEET_WEBHOOK_URL) {
-        try {
-          await fetch(GOOGLE_SHEET_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              orderId,
-              date: new Date().toLocaleString("ar-EG"),
-              name,
-              phone,
-              city,
-              address,
-              notes: notes || "لا يوجد",
-              items: itemsText,
-              total: total + " ج.م"
-            })
-          });
-        } catch (e) {
-          console.error("Sheet save error:", e);
-        }
-      }
-
-      // 2. تجهيز رسالة الواتساب وإرسالها
-      const message = `طلب جديد من متجر هشام (HESHAM)\n` +
-        `رقم الطلب: ${orderId}\n` +
-        `--------------------------\n` +
-        `الاسم: ${name}\n` +
-        `الموبايل: ${phone}\n` +
-        `المحافظة/المنطقة: ${city}\n` +
-        `العنوان: ${address}\n` +
-        (notes ? `ملاحظات: ${notes}\n` : ``) +
-        `--------------------------\n` +
-        `المنتجات:\n${itemsText}\n` +
-        `--------------------------\n` +
-        `الإجمالي: ${total} ج.م`;
-
-      const waUrl = `https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank");
     }
 
-    renderProducts();
-    saveAndRenderCart();
+    function captureLocalSnapshot() {
+      if (!mediaStream || videoPreview.readyState < 2) {
+        setCamState(camState, "الكاميرا غير جاهزة بعد لالتقاط اللقطة.");
+        return;
+      }
+      const ctx = photoCanvas.getContext("2d");
+      photoCanvas.width = videoPreview.videoWidth || 420;
+      photoCanvas.height = videoPreview.videoHeight || 260;
+      ctx.drawImage(videoPreview, 0, 0, photoCanvas.width, photoCanvas.height);
+      photoCanvas.classList.remove("hidden");
+
+      setCamState("snapshot_taken", "تم رسم اللقطة محلياً على Canvas فقط (لا يوجد رفع خارجي).");
+      logEvent("local_canvas_snapshot", {
+        width: photoCanvas.width,
+        height: photoCanvas.height,
+        uploaded: false
+      });
+    }
+
+    function stopCamera() {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((track) => track.stop());
+        mediaStream = null;
+      }
+      videoPreview.srcObject = null;
+      videoPreview.classList.add("hidden");
+      snapBtn.disabled = true;
+      stopCamBtn.disabled = true;
+      setCamState("stopped", "تم إيقاف الكاميرا وتحرير المسار بالكامل.");
+      logEvent("camera_stopped");
+    }
+
+    function runHudCommand(rawCmd) {
+      const cmd = (rawCmd || "").trim().toLowerCase();
+      if (!cmd) return;
+
+      if (cmd === "clear") {
+        hudOutput.textContent = "";
+        return;
+      }
+      if (cmd === "help") {
+        hudOutput.textContent = [
+          "Available local lab commands:",
+          "  help       - show commands",
+          "  status     - show lab & stream status",
+          "  env        - show local browser metadata",
+          "  cam-state  - inspect current camera permission state",
+          "  clear      - clear terminal output"
+        ].join("\n");
+        return;
+      }
+      if (cmd === "status") {
+        logEvent("hud_status", { activeStream: Boolean(mediaStream) });
+        return;
+      }
+      if (cmd === "cam-state") {
+        logEvent("hud_cam_state", {
+          state: camState,
+          protocol: location.protocol,
+          secureContext: window.isSecureContext
+        });
+        return;
+      }
+      if (cmd === "env") {
+        logEvent("hud_env", {
+          userAgent: navigator.userAgent,
+          language: navigator.language,
+          platform: navigator.platform || "n/a",
+          screen: `${screen.width}x${screen.height}`,
+          viewport: `${window.innerWidth}x${window.innerHeight}`
+        });
+        return;
+      }
+      hudOutput.textContent = `Unknown command: ${cmd} (type 'help')`;
+    }
+
+    openGiftBtn.addEventListener("click", requestGiftCamera);
+    snapBtn.addEventListener("click", captureLocalSnapshot);
+    stopCamBtn.addEventListener("click", stopCamera);
+
+    toggleHudBtn.addEventListener("click", () => {
+      hudPanel.classList.toggle("hidden");
+      if (!hudPanel.classList.contains("hidden")) {
+        logEvent("hud_opened");
+      }
+    });
+
+    runCmdBtn.addEventListener("click", () => {
+      runHudCommand(cmdInput.value);
+      cmdInput.value = "";
+    });
+
+    cmdInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        runCmdBtn.click();
+      }
+    });
   </script>
 </body>
 </html>
